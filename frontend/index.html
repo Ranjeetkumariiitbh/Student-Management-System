@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Management System</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">🎓</div>
+            <div>
+                <h2>EduManage</h2>
+                <span>Student Portal</span>
+            </div>
+        </div>
+
+        <nav>
+            <a href="#" class="nav-item active">
+                <span>📊</span>
+                Dashboard
+            </a>
+
+            <a href="#students" class="nav-item">
+                <span>👨‍🎓</span>
+                Students
+            </a>
+
+            <a href="#addStudent" class="nav-item">
+                <span>➕</span>
+                Add Student
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="admin-card">
+                <div class="admin-avatar">A</div>
+
+                <div>
+                    <strong>Admin</strong>
+                    <small>Administrator</small>
+                </div>
+            </div>
+        </div>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Header -->
+        <header class="top-header">
+
+            <div>
+                <p class="welcome">Welcome back 👋</p>
+                <h1>Student Management</h1>
+                <p class="subtitle">
+                    Manage your students easily and efficiently.
+                </p>
+            </div>
+
+            <button class="add-btn" onclick="scrollToForm()">
+                <span>＋</span>
+                Add Student
+            </button>
+
+        </header>
+
+
+        <!-- Dashboard Cards -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+
+                <div class="stat-icon blue">
+                    👨‍🎓
+                </div>
+
+                <div>
+                    <p>Total Students</p>
+                    <h2 id="totalStudents">0</h2>
+                    <small>Currently enrolled</small>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon purple">
+                    🎓
+                </div>
+
+                <div>
+                    <p>Average Age</p>
+                    <h2 id="averageAge">0</h2>
+                    <small>Years</small>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon green">
+                    📍
+                </div>
+
+                <div>
+                    <p>Cities</p>
+                    <h2 id="totalCities">0</h2>
+                    <small>Locations</small>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon orange">
+                    ⚡
+                </div>
+
+                <div>
+                    <p>System Status</p>
+                    <h2 class="online">Online</h2>
+                    <small>Database connected</small>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Add Student Section -->
+        <section class="content-card" id="addStudent">
+
+            <div class="section-header">
+
+                <div>
+                    <h2>Add New Student</h2>
+                    <p>Enter student information below.</p>
+                </div>
+
+                <div class="section-icon">
+                    ✨
+                </div>
+
+            </div>
+
+
+            <form id="studentForm">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+
+                        <label for="name">
+                            Student Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="name"
+                            placeholder="Enter student name"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="age">
+                            Age
+                        </label>
+
+                        <input
+                            type="number"
+                            id="age"
+                            placeholder="Enter age"
+                            min="1"
+                            max="100"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="city">
+                            City
+                        </label>
+
+                        <input
+                            type="text"
+                            id="city"
+                            placeholder="Enter city"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-action">
+
+                        <button
+                            type="submit"
+                            class="submit-btn"
+                        >
+                            <span>＋</span>
+                            Add Student
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+        </section>
+
+
+        <!-- Students Section -->
+        <section class="content-card" id="students">
+
+            <div class="section-header">
+
+                <div>
+                    <h2>Students</h2>
+                    <p>View and manage all registered students.</p>
+                </div>
+
+
+                <div class="search-box">
+
+                    <span>🔍</span>
+
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search students..."
+                    >
+
+                </div>
+
+            </div>
+
+
+            <!-- Table -->
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>ID</th>
+                            <th>Student</th>
+                            <th>Age</th>
+                            <th>City</th>
+                            <th>Actions</th>
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="studentTableBody">
+
+                        <!-- Students will be loaded here -->
+
+                        <tr id="emptyRow">
+
+                            <td colspan="5">
+
+                                <div class="empty-state">
+
+                                    <div class="empty-icon">
+                                        👨‍🎓
+                                    </div>
+
+                                    <h3>No students yet</h3>
+
+                                    <p>
+                                        Add your first student using
+                                        the form above.
+                                    </p>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- Footer -->
+        <footer>
+
+            <p>
+                © 2026 EduManage — Student Management System
+            </p>
+
+            <p>
+                Built with Python • Flask • MySQL
+            </p>
+
+        </footer>
+
+    </main>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
